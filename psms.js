@@ -46,15 +46,14 @@ const main = async (id) => {
   if (!fs.existsSync(path)) fs.mkdirSync(path);
 
   const param = {
-    platform: 3,
     episode_id: episode,
   };
   const mangaHash = getMangaViewerHash(param);
 
   const json = await fetch(
-    `https://api.pocket.shonenmagazine.com/web/episode/viewer?platform=3&episode_id=${episode}`,
+    `https://api.pocket.shonenmagazine.com/web/episode/viewer?episode_id=${episode}`,
     {
-      headers: { Cookie: `uwt=${uwt}`, "x-manga-hash": mangaHash },
+      headers: { Cookie: `uwt=${uwt}`, "x-manga-hash": mangaHash, "x-manga-platform" : 3 },
     }
   ).then((res) => res.json());
 
